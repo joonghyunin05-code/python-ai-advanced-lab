@@ -1,0 +1,76 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>로그인 경보 분석 보고서 · Python + AI</title>
+<style>
+:root{--navy:#122e40;--teal:#006d65;--orange:#ba4f1d;--muted:#526b7b;--line:#d5e1e5}
+*{box-sizing:border-box}body{font:16px/1.7 system-ui,"Noto Sans CJK KR","Malgun Gothic",sans-serif;color:var(--navy);margin:0;word-break:keep-all;overflow-wrap:anywhere;background:#fff}a{color:var(--teal);text-underline-offset:3px}header{background:var(--navy);color:white}header>div,main,footer{max-width:1080px;margin:auto;padding:0 34px}header>div{display:flex;align-items:center;gap:13px;min-height:62px}header svg{flex:none}header b{letter-spacing:-.04em}header span{margin-left:auto;color:#add9d5;font-size:13px}button,select{font:inherit;font-size:14px;border:1px solid #bbccd3;border-radius:7px;background:white;color:var(--navy);padding:7px 12px;cursor:pointer}button:hover,select:hover{border-color:var(--teal)}header button{color:#e9faf7;background:transparent;border-color:#7594a5}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ce7e37;outline-offset:3px}
+h1,h2,h3,p{margin:0}p+p{margin-top:9px}h1,h2,h3{letter-spacing:-.05em;line-height:1.33}h1{font-size:clamp(30px,4vw,45px)}h2{font-size:clamp(23px,3vw,29px);margin-bottom:12px}h3{font-size:19px;margin-bottom:12px}section{padding:36px 0;border-bottom:1px solid var(--line)}.top{padding-bottom:24px;border:0}.kicker{display:block;font:700 12px/1.4 monospace;letter-spacing:.12em;color:var(--teal);margin:0 0 10px}.intro{color:var(--muted);margin:12px 0 0;font-size:16px}.sim{background:#f2f7f8;border:1px solid #d2e0e3;border-radius:16px;padding:23px 26px}.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.form{padding-bottom:16px;border-bottom:1px solid var(--line);display:flex;gap:16px;align-items:center;flex-wrap:wrap}.form label{font-size:14px;color:#334d60}.form select{margin-left:6px}.form button{margin-left:auto;background:var(--teal);border-color:var(--teal);color:white}.grid{display:grid;grid-template-columns:1.38fr 1fr;gap:32px;align-items:center}.side{padding-top:14px}svg.chart{display:block;width:100%;overflow:visible}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:650;margin:0 0 5px}.lg:before{content:"";display:inline-block;width:17px;height:3px;margin:0 6px 3px 0;background:var(--teal)}.lg.orange:before{background:var(--orange)}.legend span:last-child{color:var(--muted);font-weight:400;margin-left:auto}
+.range{margin:8px 0 0;display:flex;gap:15px;align-items:center}.range label{font-weight:700;font-size:14px;white-space:nowrap}.range input{accent-color:var(--teal);min-width:30px;flex:1}.range output{font:bold 20px monospace;color:var(--teal)}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.score div{border-bottom:1px solid #cadcdf;padding-bottom:8px}.score small{color:var(--muted);font-weight:600;display:block}.score strong{letter-spacing:-.04em;font:700 29px/1.4 system-ui,sans-serif;font-variant-numeric:tabular-nums}.score .teal{color:var(--teal)}.hint{font-size:14px;margin-top:18px;color:#344f5d}.note{margin:17px 0 0;font-size:15px;padding:13px 17px;background:#eef7f5;color:#075850;border-left:4px solid #08746b}.small,footer{font-size:14px;color:var(--muted)}.topgap{margin-top:14px}.scroll{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}td,th{padding:10px;border-bottom:1px solid var(--line)}th{color:#496274;font-weight:600;background:#f4f7f8}th:first-child,td:first-child{text-align:left}tr.best td{background:#dff4ed;color:#00534b;font-weight:bold}.matrix{display:grid;grid-template-columns:1fr 1fr;gap:21px;align-items:start}.matrix>div{min-width:0}.matrix .scroll{margin-top:10px}.matrix p{font-size:14px;color:var(--muted)}footer{padding-block:22px 42px}
+@media(max-width:800px){.grid,.matrix{grid-template-columns:1fr;gap:17px}.form{gap:10px}.form button{margin-left:0}.score{grid-template-columns:repeat(4,1fr)}header>div,main,footer{padding-inline:20px}header span{display:none}header button{margin-left:auto}.score strong{font-size:23px}}
+@media(max-width:560px){body{font-size:15px}.sim{padding:15px}.score{grid-template-columns:1fr 1fr;gap:8px 20px}.form label{width:100%;display:flex;justify-content:space-between;align-items:center}.form button{width:100%}.side{padding-top:9px}.legend{gap:8px;font-size:12px}.grid{gap:8px}section{padding:25px 0}.form select{width:64%}main,header>div,footer{padding-inline:16px}header>div{gap:7px}.intro{font-size:15px}}
+@media print{body{font-size:10pt}.top,section{padding:16px 0}.form button,header button{display:none}header{background:white;color:var(--navy)}header span{color:var(--teal)}.sim{break-inside:avoid;padding:16px}.grid{grid-template-columns:1.2fr 1fr}.matrix,.score{grid-template-columns:1fr 1fr}.matrix{break-inside:avoid}main,footer,header>div{padding-inline:0}table{font-size:8.7pt}td,th{padding:6px}h1{font-size:26pt}h2{font-size:16pt}h2,h3{break-after:avoid}.scroll{overflow:visible}p,.note,.small{font-size:10pt}@page{margin:14mm}}
+</style></head><body>
+<header><div><svg width="27" height="27" viewBox="0 0 27 27" aria-hidden="true"><rect x="1" y="1" width="25" height="25" rx="6" fill="#76dbc6"/><path d="M5 15h4l3-8 4 13 2-6h4" fill="none" stroke="#102e40" stroke-width="2.2" stroke-linejoin="round"/></svg><b>Python + AI 실습실</b><span>가상 보안 로그 &nbsp; / &nbsp; 모델 평가</span><button onclick="window.print()">인쇄 / PDF</button></div></header>
+<main>
+<section class="top"><span class="kicker">01 &nbsp; / &nbsp; VALIDATION</span><h1>경보 기준을 어디에 둘까?</h1>
+<p class="intro">검증 데이터 @@VALID@@건에서 임계값을 바꿔 보세요. 기준을 낮추면 더 많은 경보를 검토하게 됩니다. 미탐을 줄이기 위해 얼마만큼의 오탐을 감수할 수 있을까요?</p></section>
+<div class="sim">
+<div class="form">
+<label>분석 모델<select id="model"><option value="forest">랜덤 포레스트</option><option value="logistic">로지스틱 회귀</option><option value="isolation">Isolation Forest</option></select></label>
+<label>미탐 가중치<select id="weight"></select></label><button id="optimal">최소 비용 기준 적용</button>
+</div>
+<div class="grid">
+<div class="side"><div class="legend"><span class="lg">정밀도</span><span class="lg orange">재현율</span><span>가로축 · 임계값</span></div>
+<svg class="chart" viewBox="0 0 480 225" role="img" aria-label="임계값에 따른 정밀도와 재현율의 변화"><g id="axes"></g><path fill="none" stroke="#00786f" stroke-width="2.7" id="pr"/><path fill="none" stroke="#bf501d" stroke-width="2.7" id="re"/>
+<g id="cursor"><line x1="0" x2="0" y1="13" y2="191" stroke="#102f42" stroke-dasharray="4 3" stroke-width="1.5"/><circle r="5.2" stroke="white" stroke-width="2" fill="#00786f" id="p1"/><circle r="5.2" stroke="white" stroke-width="2" fill="#bf501d" id="p2"/></g></svg>
+<div class="range"><label for="slider">임계값</label><input id="slider" type="range" min="0" max="100" step="1" value="15"><output for="slider" id="num"></output></div></div>
+<div aria-live="polite"><div class="score"><div><small>검토할 경보</small><strong id="alerts"></strong></div><div><small>가중 비용</small><strong id="cost" class="teal"></strong></div>
+<div><small>오탐 FP</small><strong id="fp"></strong></div><div><small>미탐 FN</small><strong id="fn"></strong></div>
+<div><small>정밀도</small><strong id="precision"></strong></div><div><small>재현율</small><strong id="recall"></strong></div></div>
+<p class="hint" id="hint"></p></div>
+</div></div>
+<noscript>JavaScript를 허용한 브라우저에서 열면 위 그래프를 조작할 수 있습니다. 아래에는 기본 설정으로 계산한 평가 결과가 있습니다.</noscript>
+<p class="small topgap">점수가 임계값 이상이면 검토합니다. 비용은 오탐 수 + 가중치 × 미탐 수입니다. 가장 낮은 비용이 같으면 더 높은 임계값을 사용합니다. 분모가 0이면 해당 비율을 0으로 표시합니다. 이 실험은 검증 구간에만 적용됩니다.</p>
+<section><span class="kicker">02 &nbsp; / &nbsp; HELD-OUT TEST</span><h2>마지막 @@COUNT@@건에서의 성능</h2>
+<p>실행 시 가중치 @@W@@로 검증한 결과 <strong>@@WINNER@@</strong>와 임계값 <strong>@@T@@</strong>을 선택했습니다. 이 선택을 고정한 후 평가용 데이터에 적용했습니다. 위 조작으로 이 표는 바뀌지 않습니다.</p>
+<div class="scroll"><table><thead><tr><th>방식</th><th>기준</th><th>경보</th><th>오탐</th><th>미탐</th><th>정밀도</th><th>재현율</th><th>F1</th><th>AP</th><th>비용</th></tr></thead><tbody>@@RESULTS@@</tbody></table></div>
+<p class="small">각 모델은 검증에서 정한 자체 임계값을 사용합니다. AP는 여러 임계값에 걸친 평균 정밀도입니다. 단일 규칙의 AP는 비교에서 제외했습니다.</p>
+<div class="note">선택 모델의 경보 @@ALERTS@@건 가운데 정탐은 @@TP@@건, 오탐은 @@FP@@건입니다. 경보가 없었던 사례 가운데 정상 판정은 @@TN@@건, 미탐은 @@FN@@건입니다. 기준 규칙의 비용은 @@BASE@@점, 선택 모델은 @@COST@@점입니다.</div></section>
+<section><span class="kicker">03 &nbsp; / &nbsp; DIAGNOSTICS</span><div class="matrix"><div><h3>검증 특성을 섞으면 어떻게 될까?</h3><p>선택 모델에서 한 열씩 섞는 실험을 5회씩 반복했습니다. AP가 많이 하락할수록 해당 특성에 더 의존한 것입니다.</p>
+<div class="scroll"><table><thead><tr><th>특성</th><th>평균 AP 감소</th><th>표준편차</th></tr></thead><tbody>@@DROPS@@</tbody></table></div>
+<p>상관된 특성이 서로를 대신할 수 있습니다. 작은 음수는 표본 변동 등으로 나타날 수 있습니다.</p></div>
+<div><h3>학습과 평가의 입력 분포 비교</h3><p>두 기간에서 각 조건을 만족한 행의 비율을 비교합니다. 변화량은 평가 비율에서 학습 비율을 뺀 값입니다.</p>
+<div class="scroll"><table><thead><tr><th>조건</th><th>학습</th><th>평가</th><th>변화량</th></tr></thead><tbody>@@DRIFT@@</tbody></table></div>
+<p>비율 변화만으로 성능 하락의 원인을 확정할 수 없습니다. 서비스별 오탐률을 추가로 확인하세요.</p></div></div></section>
+<section><span class="kicker">04 &nbsp; / &nbsp; REVIEW</span><h2>분석가 검토 메모</h2><p>@@BRIEF@@</p><p class="small topgap">요약 모드 <b>@@MODE@@</b> · offline은 로컬 규칙, ollama는 로컬 모델이 선택한 검토 주제, fallback은 연결 또는 검증 실패 시 적용한 기본 규칙입니다. 수치와 문장은 Python에서 작성합니다.</p></section>
+</main><footer>이 결과는 가상 데이터 실습용입니다. 실제 사용자의 접속을 제한하지 않습니다.</footer>
+<script>
+const d=@@PAYLOAD@@, $=id=>document.getElementById(id);
+const per=a=>(a*100).toFixed(1)+'%',xx=i=>48+4.16*i,yy=v=>191-178*v;
+const prec=([tp,fp])=>tp/(tp+fp)||0,rec=([tp,fp,tn,fn])=>tp/(tp+fn)||0;
+const sel=$('model'),w=$('weight'),slider=$('slider');
+sel.value=d.winner;
+for(const val of [...new Set([1,2,5,10,20,d.cost])].sort((a,b)=>a-b))w.add(new Option(val+'배',val));
+w.value=d.cost;slider.value=d.threshold;
+let axes='';
+for(let i=0;i<=4;i++){
+  let y=yy(i/4),x=xx(25*i);
+  axes+='<path d="M48 '+y+' H464" stroke="#cddde0"/><text x="40" y="'+(y+4)+'" text-anchor="end">'+i*25+'%</text><text x="'+x+'" y="214" text-anchor="middle">'+(i/4).toFixed(2)+'</text>';
+}
+$('axes').innerHTML='<g fill="#526b7b" font-size="13">'+axes+'</g>';
+function draw(snap=false){
+ const rows=d.scores[sel.value],cost=r=>r[1]+Number(w.value)*r[3];
+ const best=rows.reduce((b,r,i)=>cost(r)<=cost(rows[b])?i:b,0);
+ if(snap)slider.value=best;
+ const i=Number(slider.value),row=rows[i], [tp,fp,tn,fn]=row;
+ for(const [id,f] of [['pr',prec],['re',rec]])$(id).setAttribute('d',rows.map((r,j)=>(j?'L':'M')+xx(j)+' '+yy(f(r))).join(' '));
+ $('cursor').setAttribute('transform','translate('+xx(i)+',0)');
+ $('p1').setAttribute('cy',yy(prec(row)));$('p2').setAttribute('cy',yy(rec(row)));
+ const values={alerts:tp+fp,cost:cost(row),fp,fn,precision:per(prec(row)),recall:per(rec(row)),num:(i/100).toFixed(2)};
+ for(const [k,v] of Object.entries(values))$(k).textContent=v;
+ $('hint').textContent='현재 모델의 최소 비용은 '+cost(rows[best])+'점입니다. 권장 임계값은 '+(best/100).toFixed(2)+'입니다.';
+ slider.setAttribute('aria-valuetext',values.num);
+}
+sel.onchange=()=>draw(true);w.onchange=()=>draw(true);slider.oninput=()=>draw();$('optimal').onclick=()=>draw(true);draw();
+</script></body></html>
